@@ -120,7 +120,6 @@ public class MyHashTable<V> {
         return size;
     }
 
-    // Xóa hết (đặt lại như mới tạo)
     public void clear() {
         table = new Node[16];
         size = 0;
