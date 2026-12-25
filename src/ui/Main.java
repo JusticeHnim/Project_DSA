@@ -33,7 +33,7 @@ public class Main {
                     System.out.println("Dang tra cuu ve...");
                     break;
                 case 0:
-                    System.out.println("Tam biet!");
+                    System.out.println("Xin chao va hen gap lai quy khach!");
                     break;
                 default:
                     System.out.println("Lua chon khong hop le!");
