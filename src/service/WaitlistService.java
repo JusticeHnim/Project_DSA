@@ -27,6 +27,15 @@ public class WaitlistService{
         roomQueue.enqueue(request);
         return roomQueue.size();
     }
+    public void restoreRequest(WaitingRequest request){
+        WaitingRequest.syncCounter(request.getReqId());
+        MyQueue<WaitingRequest> roomQueue = queues.get(request.getRoomId());
+        if (roomQueue == null){
+            roomQueue = new MyQueue<>();
+            queues.put(request.getRoomId(),roomQueue);
+        }
+        roomQueue.enqueue(request);
+    }
     public ArrayList<Ticket> processAfterCancel(Room room){
         ArrayList <Ticket> newTickets = new ArrayList<>();
         MyQueue<WaitingRequest> roomQueue = queues.get(room.getId());
