@@ -23,11 +23,11 @@ import java.util.Locale;
 import java.util.function.Supplier;
 
 /**
- * Đo thực nghiệm cho Đề tài 10.
- * Chạy: java -cp out test.Benchmark [thư_mục_dữ_liệu] [file_csv]
- * Mỗi phép đo: khởi động 3 lần không tính, đo 5 lần, lấy trung vị.
- * Cột thoi_gian_ms là thời gian của MỘT thao tác (find, get, cancel)
- * hoặc của CẢ LÔ (queue: enqueue hết rồi dequeue hết).
+- Do thuc nghiem cho De tai 10.
+- Chay: java -cp out test.Benchmark [thu_muc_du_lieu] [file_csv]
+- Moi phep do: khoi dong 3 lan khong tinh, do 5 lan, lay trung vi.
+- Cot thoi_gian_ms la thoi gian cua MOT thao tac (find, get, cancel)
+- hoac cua CA LO (queue: enqueue het roi dequeue het).
  */
 public class Benchmark {
     private static final int WARMUP = 3;
@@ -35,13 +35,13 @@ public class Benchmark {
 
     private static Path dataDir;
     private static PrintWriter csv;
-    private static long sink; // dùng kết quả để JIT không bỏ mất đoạn code cần đo
+    private static long sink; // dung ket qua de JIT khong bo mat doan code can do
 
     public static void main(String[] args) throws IOException {
         dataDir = Path.of(args.length > 0 ? args[0] : "DeTai10_DuLieu");
         Path out = Path.of(args.length > 1 ? args[1] : "benchmark.csv");
         if (!Files.isDirectory(dataDir)) {
-            System.err.println("Không thấy thư mục dữ liệu: " + dataDir.toAbsolutePath());
+            System.err.println("Khong thay thu muc du lieu: " + dataDir.toAbsolutePath());
             return;
         }
         try (PrintWriter w = new PrintWriter(Files.newBufferedWriter(out, StandardCharsets.UTF_8))) {
@@ -52,7 +52,7 @@ public class Benchmark {
             benchQueue();
             benchWaitlist();
         }
-        System.out.println("Đã ghi " + out.toAbsolutePath() + " (sink=" + sink + ")");
+        System.out.println("Da ghi " + out.toAbsolutePath() + " (sink=" + sink + ")");
     }
 
     // ---------- A: SeatFinder.findBest ----------
@@ -73,7 +73,7 @@ public class Benchmark {
         }
     }
 
-    // ---------- B: tra cứu vé ----------
+    // ---------- B: tra cuu ve ----------
     private static void benchLookup() throws IOException {
         for (int n : new int[]{1_000, 10_000, 100_000}) {
             MyHashTable<Ticket> table = new MyHashTable<>();
@@ -102,7 +102,7 @@ public class Benchmark {
                         .filter(s -> s.endsWith(";" + kind))
                         .map(s -> s.split(";")[0])
                         .toArray(String[]::new);
-                int repeat = 200; // một lượt get quá ngắn, phải lặp mới đo được
+                int repeat = 200; // mot luot get qua ngan, phai lap moi do duoc
                 int ops = repeat * keys.length;
 
                 report("MyHashTable.get", n, kind, measure(() -> () -> {
@@ -138,7 +138,7 @@ public class Benchmark {
         }
     }
 
-    // ---------- C: hàng đợi ----------
+    // ---------- C: hang doi ----------
     private static void benchQueue() throws IOException {
         for (int n : new int[]{100_000, 1_000_000}) {
             WaitingRequest[] requests = read("C/C_queue_" + n + ".txt").stream()
@@ -169,10 +169,10 @@ public class Benchmark {
         }
         for (int size : new int[]{10, 100, 1000}) {
             List<String> waiting = read("C/C_process_waitlist_" + size + ".txt");
-            // thieu_ghe: chỉ trống 3 ghế. phan_manh: đủ tổng ghế nhưng không liền nhau.
+            // thieu_ghe: chi trong 3 ghe. phan_manh: du tong ghe nhung khong lien nhau.
             for (String mode : new String[]{"thieu_ghe", "phan_manh"}) {
                 double ns = measure(() -> {
-                    // Phần dựng dữ liệu nằm ngoài thời gian đo
+                    // Phan dung du lieu nam ngoai thoi gian do
                     Ticket.resetCounter(0);
                     BookingService booking = new BookingService();
                     WaitlistService service = new WaitlistService(booking);
@@ -196,9 +196,9 @@ public class Benchmark {
         }
     }
 
-    // ---------- Tiện ích ----------
+    // ---------- Tien ich ----------
 
-    /** setup chuẩn bị dữ liệu (không bấm giờ) và trả về đoạn code cần đo. Kết quả: nanô giây. */
+    /** setup chuan bi du lieu (khong bam gio) va tra ve doan code can do. Ket qua: nano giay. */
     private static double measure(Supplier<Runnable> setup) {
         double[] times = new double[RUNS];
         for (int i = 0; i < WARMUP + RUNS; i++) {
