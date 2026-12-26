@@ -56,5 +56,4 @@ public class MyQueue <T> {
         }
         return list;
     }
-
 }
