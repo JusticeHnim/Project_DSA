@@ -22,7 +22,7 @@ public class Room {
     public int freeCount() { return this.emptySeat; }
 
     public Room(String id, String name, String movie, int rows, int cols) {
-        if (rows <= 0 || cols <= 0) throw new IllegalArgumentException("Giá trị không hợp lệ");
+        if (rows <= 0 || cols <= 0) throw new IllegalArgumentException("Gia tri khong hop le");
         this.id = id;
         this.name = name;
         this.movie = movie;
@@ -37,7 +37,7 @@ public class Room {
 
     public Room(int rows, int cols, char[][] seat) {
         if (rows <= 0 || cols <= 0 || seat == null || seat.length != rows) {
-            throw new IllegalArgumentException("Dữ liệu sơ đồ không hợp lệ");
+            throw new IllegalArgumentException("Du lieu so do khong hop le");
         }
         this.id = "DEFAULT";
         this.name = "Default";
@@ -49,12 +49,12 @@ public class Room {
         for (int r = 0; r < rows; r++) {
             char[] rowStr = seat[r];
             if (rowStr == null || rowStr.length != cols) {
-                throw new IllegalArgumentException("Số cột không khớp");
+                throw new IllegalArgumentException("So cot khong khop");
             }
             for (int c = 0; c < cols; c++) {
                 char ch = rowStr[c];
                 if (ch != '.' && ch != 'X') {
-                    throw new IllegalArgumentException("Kí tự không hợp lệ");
+                    throw new IllegalArgumentException("Ki tu khong hop le");
                 }
                 this.grid[r][c] = ch;
                 if (ch == '.') free++;
@@ -70,10 +70,10 @@ public class Room {
 
     public void occupy(int r, int c0, int k) {
         if (this.grid == null || r < 0 || r >= this.rows || c0 < 0 || k <= 0 || c0 + k > this.cols) {
-            throw new IllegalArgumentException("Giá trị không hợp lệ");
+            throw new IllegalArgumentException("Gia tri khong hop le");
         }
         for (int c = c0; c < c0 + k; c++) {
-            if (!isFree(r, c)) throw new IllegalStateException("Không đủ ghế để đặt!");
+            if (!isFree(r, c)) throw new IllegalStateException("Khong du ghe de dat!");
         }
         for (int c = c0; c < c0 + k; c++) {
             grid[r][c] = 'X';
@@ -83,7 +83,7 @@ public class Room {
 
     public void release(int r, int c0, int k) {
         if (this.grid == null || r < 0 || r >= this.rows || c0 < 0 || k <= 0 || c0 + k > this.cols) {
-            throw new IllegalArgumentException("Giá trị không hợp lệ");
+            throw new IllegalArgumentException("Gia tri khong hop le");
         }
         for (int c = c0; c < c0 + k; c++) {
             if (grid[r][c] == 'X') {
@@ -95,7 +95,7 @@ public class Room {
 
     public String render() {
         if (this.grid == null || this.rows <= 0 || this.cols <= 0) {
-            throw new IllegalArgumentException("Giá trị không hợp lệ để xuất!");
+            throw new IllegalArgumentException("Gia tri khong hop le de xuat!");
         }
         StringBuilder sb = new StringBuilder(this.rows * (this.cols + 1));
         for (int r = 0; r < this.rows; r++) {
