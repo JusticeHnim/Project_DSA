@@ -1,4 +1,4 @@
 # roomId;name;movie;rows;cols
-P01;Phòng 1;Mai;8;10
-P02;Phòng 2;Lật Mặt 7;6;8
-P03;Phòng 3;Nhà Bà Nữ;3;6
+P01;Phong 1;Mai;8;10
+P02;Phong 2;Lat Mat 7;6;8
+P03;Phong 3;Nha Ba Nu;3;6
