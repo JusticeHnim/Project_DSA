@@ -1,3 +1,3 @@
-# reqId;customer;phone;roomId;k  (thứ tự dòng = thứ tự chờ)
-WQ000001;Mai Phương Thảo;0912368739;P03;2
-WQ000002;Nguyễn Văn An;0912370096;P03;5
+# reqId;customer;phone;roomId;k  (thu tu dong = thu tu cho)
+WQ000001;Mai Phuong Thao;0912368739;P03;2
+WQ000002;Nguyen Van An;0912370096;P03;5
