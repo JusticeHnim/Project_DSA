@@ -8,7 +8,7 @@ public class SeatFinder{
     public int bestRow = -1, bestCol = -1;
 
     public SeatFinder(Room room){
-        if(room == null) throw new IllegalArgumentException("Room khong hop le");
+        if(room == null) throw new IllegalArgumentException("Room không hợp lệ");
         this.room = room;
     }
 
