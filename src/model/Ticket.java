@@ -50,7 +50,7 @@ public class Ticket {
     public Ticket(String id, String customer, String phone,
                   String roomId, int row, int startCol, int k) {
         if (!isValidText(customer) || !isValidText(phone)) {
-            throw new IllegalArgumentException("Tên và SĐT không được rỗng hoặc chứa dấu ;");
+            throw new IllegalArgumentException("Ten va SDT khong duoc rong hoac chua dau ;");
         }
         this.id = id;
         this.customer = customer.trim();
@@ -81,7 +81,7 @@ public class Ticket {
     public static Ticket fromFileLine(String line) {
         String[] p = line.split(";");
         if (p.length != 7) {
-            throw new IllegalArgumentException("Dòng vé phải có 7 trường: " + line);
+            throw new IllegalArgumentException("Dong ve phai co 7 truong: " + line);
         }
         return new Ticket(p[0], p[1], p[2], p[3],
                 Integer.parseInt(p[4]), Integer.parseInt(p[5]), Integer.parseInt(p[6]));
@@ -89,8 +89,8 @@ public class Ticket {
 
     @Override
     public String toString() {
-        return id + " | " + customer + " | " + phone + " | Phòng " + roomId
-                + " | Hàng " + (row + 1) + ", ghế " + (startCol + 1) + "-" + (getEndCol() + 1)
-                + " (" + k + " vé)";
+        return id + " | " + customer + " | " + phone + " | Phong " + roomId
+                + " | Hang " + (row + 1) + ", ghe " + (startCol + 1) + "-" + (getEndCol() + 1)
+                + " (" + k + " ve)";
     }
 }
