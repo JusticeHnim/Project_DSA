@@ -86,4 +86,19 @@ public class SeatFinder{
 
             int rUp = upStart - d;
             if (rUp >= 0 && rUp != rDown) { // rUp != rDown de khong quet trung hang giua khi R le va d = 0
-                long dr =
+                long dr = 2L * rUp - (R - 1);
+                if (dr * dr > bestScore) {
+                    break;
+                }
+                sweepRow(rUp, k);
+            }
+        }
+
+        if (bestRow == -1) {
+            return null;
+        }
+        return new int[]{bestRow, bestCol};
+    }
+
+    public static int[] findBest(Room room, int k) { return new SeatFinder(room).findBestSeats(k); }
+}
