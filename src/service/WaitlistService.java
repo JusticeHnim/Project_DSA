@@ -62,9 +62,4 @@ public class WaitlistService{
         }
         return roomQueue.toList();
     }
-
-
-
-
-
 }
