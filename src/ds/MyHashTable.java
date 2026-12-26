@@ -95,4 +95,90 @@ public class MyHashTable<V> {
                 if (prev == null) {
                     table[i] = n.next; // xoa nut dau danh sach
                 } else {
-                    prev.next = n.next; // xoa nut gi
+                    prev.next = n.next; // xoa nut giua hoac cuoi
+                }
+                size--;
+                return true;
+            }
+            prev = n;
+            n = n.next;
+        }
+        return false;
+    }
+
+    // Gap doi so o roi dat lai tung nut vao o moi (vi chi so phu thuoc so o)
+    private void rehash() {
+        Node[] old = table;
+        table = new Node[old.length * 2];
+        for (int i = 0; i < old.length; i++) {
+            Node n = old[i];
+            while (n != null) {
+                Node next = n.next;  // luu nut ke truoc khi doi con tro
+                int j = indexOf(n.key, table.length); // tinh lai chi so o cho khoa voi table moi
+                n.next = table[j];
+                table[j] = n;
+                n = next; // thu tu cua cac nut o moi o dang bi dao nguoc so voi ban dau va dieu nay hoan toan khong anh huong
+            }
+        }
+        rehashCount++;
+    }
+
+    public int size() {
+        return size;
+    }
+
+    public void clear() {
+        table = new Node[16];
+        size = 0;
+        collisions = 0;
+        rehashCount = 0;
+    }
+
+    // Danh sach tat ca gia tri (thu tu khong xac dinh)
+    @SuppressWarnings("unchecked")
+    public ArrayList<V> values() {
+        ArrayList<V> result = new ArrayList<>();
+        for (int i = 0; i < table.length; i++) {
+            for (Node n = table[i]; n != null; n = n.next) {
+                result.add((V) n.value);
+            }
+        }
+        return result;
+    }
+                                            // ----- Thong ke cho bao cao -----
+    
+    // Tong so lan put khoa moi ma o da co san khoa khac
+    public int collisionCount() {
+        return collisions;
+    }
+
+    // Do dai danh sach lien ket dai nhat hien tai
+    public int maxChainLength() {
+        int max = 0;
+        for (int i = 0; i < table.length; i++) {
+            int len = 0;
+            for (Node n = table[i]; n != null; n = n.next) {
+                len++;
+            }
+            if (len > max) {
+                max = len;
+            }
+        }
+        return max;
+    }
+
+    // So o cua mang
+    public int capacity() {
+        return table.length;
+    }
+
+    // He so tai alpha = size / so o
+    public double loadFactor() {
+        return (double) size / table.length;
+    }
+
+     // So lan da gap doi bang
+    public int rehashCount() {
+        return rehashCount;
+    }
+}
