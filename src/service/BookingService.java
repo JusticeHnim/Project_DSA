@@ -15,16 +15,16 @@ public class BookingService {
 
     public Ticket book(Room room, String customer, String phone, int k) {
         if (k < 1 || k > MAX_SEATS) {
-            throw new IllegalArgumentException("Số vé phải từ 1 đến " + MAX_SEATS);
+            throw new IllegalArgumentException("So ve phai tu 1 den " + MAX_SEATS);
         }
         if (room == null) {
-            throw new IllegalArgumentException("Phòng không được null");
+            throw new IllegalArgumentException("Phong khong duoc null");
         }
         if (!Ticket.isValidText(customer) || !Ticket.isValidText(phone)) {
-            throw new IllegalArgumentException("Tên và SĐT không được rỗng hoặc chứa dấu ;");
+            throw new IllegalArgumentException("Ten va SDT khong duoc rong hoac chua dau ;");
         }
 
-        int[] pos = new SeatFinder(room).findBestSeats(k);   //int[] gồm 2 phần tử {hàng, cột bắt đầu} hoặc null (của thành viên A)
+        int[] pos = new SeatFinder(room).findBestSeats(k);   //int[] gom 2 phan tu {hang, cot bat dau} hoac null (cua thanh vien A)
         if (pos == null) {
             return null;
         }
@@ -32,13 +32,13 @@ public class BookingService {
         int col = pos[1];
 
         rememberRoom(room);
-        room.occupy(row, col, k);                   // 1) khóa k ghế trên Room
+        room.occupy(row, col, k);                   // 1) khoa k ghe tren Room
         Ticket t = new Ticket(Ticket.nextCode(), customer, phone, room.getId(), row, col, k);
-        tickets.put(t.getId(), t);                  // 2) lưu vé vào bảng băm
+        tickets.put(t.getId(), t);                  // 2) luu ve vao bang bam
         return t;
     }
 
-    //F3: Hủy vé
+    //F3: Huy ve
     public boolean cancel(String ticketId) {
         Ticket t = tickets.get(cleanCode(ticketId));
         if (t == null) {
@@ -46,20 +46,20 @@ public class BookingService {
         }
         Room room = findRoom(t.getRoomId());
         if (room == null) {
-            throw new IllegalStateException("Không biết phòng " + t.getRoomId() + " của vé " + t.getId());
+            throw new IllegalStateException("Khong biet phong " + t.getRoomId() + " cua ve " + t.getId());
         }
         room.release(t.getRow(), t.getStartCol(), t.getK());
         tickets.remove(t.getId());
         return true;
     }
 
-    //F4: Tra cứu vé theo mã
-    // Trả về vé có mã này, hoặc null nếu không có. Chấp nhận chữ thường và khoảng trắng thừa.
+    //F4: Tra cuu ve theo ma
+    // Tra ve ve co ma nay, hoac null neu khong co. Chap nhan chu thuong va khoang trang thua.
     public Ticket lookup(String ticketId) {
         return tickets.get(cleanCode(ticketId));
     }
 
-    // Bỏ khoảng trắng hai đầu và đổi thành chữ hoa: " ve000001 " -> "VE000001"
+    // Bo khoang trang hai dau va doi thanh chu hoa: " ve000001 " -> "VE000001"
     private String cleanCode(String code) {
         if (code == null) {
             return null;
@@ -67,7 +67,7 @@ public class BookingService {
         return code.trim().toUpperCase();
     }
 
-    //Quản lý phòng đã gặp
+    //Quan ly phong da gap
     private Room findRoom(String roomId) {
         for (Room r : rooms) {
             if (r.getId().equals(roomId)) {
@@ -77,8 +77,8 @@ public class BookingService {
         return null;
     }
 
-    // Ghi nhớ phòng. Nếu đã có phòng cùng mã thì thay bằng đối tượng mới nhất
-    // (phòng có thể được dựng lại khi nạp file, không được giữ đối tượng cũ).
+    // Ghi nho phong. Neu da co phong cung ma thi thay bang doi tuong moi nhat
+    // (phong co the duoc dung lai khi nap file, khong duoc giu doi tuong cu).
     private void rememberRoom(Room room) {
         for (int i = 0; i < rooms.size(); i++) {
             if (rooms.get(i).getId().equals(room.getId())) {
@@ -89,16 +89,16 @@ public class BookingService {
         rooms.add(room);
     }
 
-    //Hỗ trợ lưu / nạp file (cho FileManager của D)
+    //Ho tro luu / nap file (cho FileManager cua D)
     public void restoreTicket(Ticket t, Room room) {
         if (tickets.containsKey(t.getId())) {
-            throw new IllegalArgumentException("Trùng mã vé: " + t.getId());
+            throw new IllegalArgumentException("Trung ma ve: " + t.getId());
         }
         if (t.getK() < 1 || t.getRow() < 0 || t.getStartCol() < 0
                 || t.getRow() >= room.getRows() || t.getEndCol() >= room.getCols()) {
-            throw new IllegalArgumentException("Vé " + t.getId() + " nằm ngoài sơ đồ phòng " + room.getId());
+            throw new IllegalArgumentException("Ve " + t.getId() + " nam ngoai so do phong " + room.getId());
         }
-        // Kiểm tra xong mới thay đổi trạng thái, để vé sai không để lại dấu vết
+        // Kiem tra xong moi thay doi trang thai, de ve sai khong de lai dau vet
         rememberRoom(room);
         Ticket.syncCounter(t.getId());
         for (int c = t.getStartCol(); c <= t.getEndCol(); c++) {
@@ -109,13 +109,13 @@ public class BookingService {
         tickets.put(t.getId(), t);
     }
 
-    // Xóa hết vé và đặt lại bộ đếm mã về 0 (dùng trước khi nạp lại từ file). Không đụng đến sơ đồ ghế.
+    // Xoa het ve va dat lai bo dem ma ve 0 (dung truoc khi nap lai tu file). Khong dung den so do ghe.
     public void clearTickets() {
         tickets.clear();
         Ticket.resetCounter(0);
     }
 
-    // Tất cả vé, theo thứ tự mã tăng dần (mã được cấp lần lượt 1, 2, 3, ... nên chỉ cần tra từng số)
+    // Tat ca ve, theo thu tu ma tang dan (ma duoc cap lan luot 1, 2, 3, ... nen chi can tra tung so)
     public ArrayList<Ticket> getAllTickets() {
         ArrayList<Ticket> list = new ArrayList<>();
         for (int i = 1; i <= Ticket.getCounter(); i++) {
