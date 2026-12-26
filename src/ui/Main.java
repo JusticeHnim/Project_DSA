@@ -24,7 +24,7 @@ public class Main {
         setUtf8Output();
         loadData();
         while (true) {
-            System.out.println("\n=== HE THONG DAT VE XEM PHIM ===");
+            System.out.println("\nHE THONG DAT VE XEM PHIM");
             System.out.println("1. Xem so do ghe trong");
             System.out.println("2. Dat ve");
             System.out.println("3. Huy ve");
