@@ -34,7 +34,7 @@ public class CinemaSystem {
     public Ticket bookTickets(String roomId, String customer, String phone, int k) {
         Room room = getRoom(roomId);
         if (room == null) {
-            throw new IllegalArgumentException("Không tìm thấy phòng: " + roomId);
+            throw new IllegalArgumentException("Khong tim thay phong: " + roomId);
         }
 
         Ticket ticket = bookingService.book(room, customer, phone, k);
