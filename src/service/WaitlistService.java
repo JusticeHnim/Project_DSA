@@ -16,7 +16,7 @@ public class WaitlistService{
     }
     public int register(Room room,String customer, String phone, int k) {
         if (k < 1 || k > BookingService.MAX_SEATS) {
-            throw new IllegalArgumentException("Số vé phải từ 1 đến " + BookingService.MAX_SEATS);
+            throw new IllegalArgumentException("So ve phai tu 1 den " + BookingService.MAX_SEATS);
         }
         MyQueue<WaitingRequest> roomQueue = queues.get(room.getId());
         if (roomQueue == null) {
