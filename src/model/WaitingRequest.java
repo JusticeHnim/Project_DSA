@@ -27,7 +27,7 @@ public class WaitingRequest{
     }
     public WaitingRequest(String reqId, String customer, String phone, String roomId, int k) {
         if (!Ticket.isValidText(customer) || !Ticket.isValidText(phone)){
-            throw new IllegalArgumentException("Tên và SĐT không được rỗng hoặc chứa dấu ;");
+            throw new IllegalArgumentException("Ten va SDT khong duoc rong hoac chua dau ;");
         }
         this.reqId = reqId;
         this.customer = customer.trim();
@@ -59,6 +59,4 @@ public class WaitingRequest{
     public String toFileLine(){
         return reqId + ";" + customer + ";" + phone + ";" + roomId + ";" + k;
     }
-
-
 }
