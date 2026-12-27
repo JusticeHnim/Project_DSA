@@ -30,6 +30,7 @@ public class Main {
             System.out.println("3. Huy ve");
             System.out.println("4. Tra cuu ve theo ma");
             System.out.println("5. Xem danh sach cho");
+            System.out.println("6. Luu");
             System.out.println("0. Thoat");
             String chon = ask("Chon chuc nang: ");
             try {
@@ -39,7 +40,9 @@ public class Main {
                     case "3": cancel(); break;
                     case "4": lookup(); break;
                     case "5": showWaitlist(); break;
+                    case "6": saveData(); break;
                     case "0":
+                        saveData();
                         System.out.println("Xin chao va hen gap lai quy khach!");
                         return;
                     default: System.out.println("Lua chon khong hop le!");
@@ -75,7 +78,23 @@ public class Main {
         return rows;
     }
 
-    // Du lieu chi nap vao bo nho, thoat chuong trinh la tro ve ban dau
+    // Ghi phong, ve, hang cho xuong 3 file trong thu muc data
+    private static void saveData() throws IOException {
+        List<String> rooms = new ArrayList<>();
+        List<String> tickets = new ArrayList<>();
+        List<String> waitlist = new ArrayList<>();
+        for (Room r : cinema.getAllRooms()) {
+            rooms.add(r.getId() + ";" + r.getName() + ";" + r.getMovie() + ";" + r.getRows() + ";" + r.getCols());
+            for (WaitingRequest w : cinema.getWaitlist(r.getId())) waitlist.add(w.toFileLine());
+        }
+        for (Ticket t : cinema.getBookingService().getAllTickets()) tickets.add(t.toFileLine());
+        Files.createDirectories(Paths.get("data"));
+        Files.write(Paths.get("data", "rooms.txt"), rooms, StandardCharsets.UTF_8);
+        Files.write(Paths.get("data", "tickets.txt"), tickets, StandardCharsets.UTF_8);
+        Files.write(Paths.get("data", "waitlist.txt"), waitlist, StandardCharsets.UTF_8);
+        System.out.println("Da luu du lieu.");
+    }
+
     private static void loadData() throws IOException {
         for (String[] p : read("rooms.txt")) {
             cinema.addRoom(new Room(p[0], p[1], p[2], Integer.parseInt(p[3]), Integer.parseInt(p[4])));
@@ -120,7 +139,8 @@ public class Main {
         int k = Integer.parseInt(ask("So ve (1-10): "));
         Ticket t = cinema.bookTickets(room.getId(), name, phone, k);
         if (t == null) {
-            System.out.println("Khong du " + k + " ghe lien nhau. Da them vao danh sach cho.");
+            System.out.println("Khong du " + k + " ghe lien nhau. Ban dung thu "
+                    + cinema.getWaitlist(room.getId()).size() + " trong danh sach cho.");
         } else {
             System.out.println("Dat ve thanh cong: " + t);
             printMap(room);
