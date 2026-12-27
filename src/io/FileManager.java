@@ -1,10 +1,14 @@
 package io;
+
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,11 +22,12 @@ public class FileManager {
             return ds;
         }
 
-        try (BufferedReader br = new BufferedReader(new FileReader(f))) {
+        try (BufferedReader br = new BufferedReader(
+                new InputStreamReader(new FileInputStream(f), StandardCharsets.UTF_8))) {
             String line;
             while ((line = br.readLine()) != null) {
                 line = line.trim();
-                if (!line.isEmpty()) {
+                if (!line.isEmpty() && !line.startsWith("#")) {
                     ds.add(line);
                 }
             }
@@ -40,7 +45,8 @@ public class FileManager {
             folder.mkdirs();
         }
 
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter(f))) {
+        try (BufferedWriter bw = new BufferedWriter(
+                new OutputStreamWriter(new FileOutputStream(f), StandardCharsets.UTF_8))) {
             for (String s : ds) {
                 bw.write(s);
                 bw.newLine();
