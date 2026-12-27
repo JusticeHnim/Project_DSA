@@ -2,7 +2,7 @@
 
 Lớp: 01
 
-Tên nhóm: CGV - nhóm 11
+Tên nhóm: CGV - nhóm 10
 
 Tên đề tài: Hệ thống đặt vé xem phim - đề tài 10
 
