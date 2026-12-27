@@ -6,7 +6,7 @@ public class MyHashTable<V> {
 // Một nút trong danh sách của mỗi ô
     private static class Node {
         String key;
-        Object value;
+        Object value;   
         Node next;
 
         Node(String key, Object value, Node next) {
