@@ -59,21 +59,21 @@ public class SeatFinder{
         int R = room.getRows();
         int C = room.getCols();
 
-        // 1. Loc som cac truong hop chac chan khong dat duoc
+        // Loc som cac truong hop chac chan khong dat duoc
         if (k <= 0 || k > C || room.freeCount() < k) {
             return null;
         }
 
-        // 2. Reset ky luc truoc moi lan tim kiem moi
+        // Reset ky luc truoc moi lan tim kiem moi
         bestScore = Long.MAX_VALUE;
         bestRow = -1;
         bestCol = -1;
 
-        // 3. Xac dinh cap hang xuat phat o giua rap (dung chung cho ca R chan va R le)
+        // Xac dinh cap hang xuat phat o giua rap (dung chung cho ca R chan va R le)
         int downStart = R / 2;
         int upStart = (R % 2 == 0) ? (R / 2 - 1) : (R / 2);
 
-        // 4. Duyet loang dan ra hai phia + cat tia dung som
+        // Duyet loang dan ra hai phia va cat tia dung som
         for (int d = 0; downStart + d < R || upStart - d >= 0; d++) {
             int rDown = downStart + d;
             if (rDown < R) {
@@ -99,4 +99,6 @@ public class SeatFinder{
         }
         return new int[]{bestRow, bestCol};
     }
+
+    public static int[] findBest(Room room, int k) { return new SeatFinder(room).findBestSeats(k); }
 }
